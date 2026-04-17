@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaReads - Premium Ebooks Kenya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar - Always visible -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-top">
+                <div class="logo">
+                    <span class="icon">📖</span>
+                    <span>LuminaReads</span>
+                </div>
+                <button class="menu-toggle" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="nav-menu" id="nav-menu">
+                <a href="#" onclick="resetSearch()">New Releases</a>
+                <a href="#" onclick="resetSearch()">Most Read</a>
+                <a href="#" onclick="resetSearch()">Browse Books</a>
+                <a href="#" onclick="resetSearch()">Quotes</a>
+                <a href="#" onclick="resetSearch()">Blog</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search books..." onkeyup="if(event.key==='Enter') filterBooks()">
+                </div>
+                <button onclick="showSignupModal()" class="btn btn-primary">Join Free</button>
+                <button onclick="showLoginModal()" class="btn btn-outline">Sign In</button>
+                <div class="cart-icon" onclick="showCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <a href="#" onclick="toggleMobileMenu();resetSearch()">New Releases</a>
+        <a href="#" onclick="toggleMobileMenu();resetSearch()">Most Read</a>
+        <a href="#" onclick="toggleMobileMenu();resetSearch()">Browse Books</a>
+        <a href="#" onclick="toggleMobileMenu();resetSearch()">Quotes</a>
+        <a href="#" onclick="toggleMobileMenu();resetSearch()">Blog</a>
+    </div>
+
+    <!-- Hero (hidden when searching) -->
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Great Story</h1>
+            <p>Premium ebooks in Kenya • Pay only for what you love • Instant download</p>
+            <button onclick="showSignupModal()" class="btn btn-primary large">Join Free Today</button>
+        </div>
+    </header>
+
+    <!-- Search Results Section (shown only when searching) -->
+    <section id="search-results" class="section" style="display:none;">
+        <div class="container">
+            <h2 id="search-title">Search Results</h2>
+            <div id="search-grid" class="books-grid"></div>
+        </div>
+    </section>
+
+    <!-- New Releases -->
+    <section id="new-releases" class="section">
+        <div class="container">
+            <h2>New Releases</h2>
+            <div id="new-grid" class="books-grid"></div>
+        </div>
+    </section>
+
+    <!-- Most Read -->
+    <section id="most-read" class="section bg-dark">
+        <div class="container">
+            <h2>Most Read This Month</h2>
+            <div id="most-grid" class="books-grid"></div>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="section">
+        <div class="container">
+            <h2>Browse by Genre</h2>
+            <div class="genre-filters">
+                <button onclick="filterByGenre('all')" class="genre-btn active">All Books</button>
+                <button onclick="filterByGenre('Fantasy')" class="genre-btn">Fantasy</button>
+                <button onclick="filterByGenre('Sci-Fi')" class="genre-btn">Sci-Fi</button>
+                <button onclick="filterByGenre('Romance')" class="genre-btn">Romance</button>
+                <button onclick="filterByGenre('History')" class="genre-btn">History</button>
+                <button onclick="filterByGenre('Fiction')" class="genre-btn">Fiction</button>
+                <button onclick="filterByGenre('Thriller')" class="genre-btn">Thriller</button>
+                <button onclick="filterByGenre('Self-Help')" class="genre-btn">Self-Help</button>
+                <button onclick="filterByGenre('Mystery')" class="genre-btn">Mystery</button>
+                <button onclick="filterByGenre('Biography')" class="genre-btn">Biography</button>
+            </div>
+            <div id="books-grid" class="books-grid"></div>
+        </div>
+    </section>
+
+    <!-- Quotes -->
+    <section id="quotes" class="section bg-dark">
+        <div class="container">
+            <h2>Words That Inspire</h2>
+            <div id="quote" class="quote"></div>
+            <div class="quote-buttons">
+                <button onclick="prevQuote()" class="quote-btn"><i class="fas fa-chevron-left"></i></button>
+                <button onclick="nextQuote()" class="quote-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="section">
+        <div class="container">
+            <h2>From Our Blog</h2>
+            <div id="blog-grid" class="blog-grid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 LuminaReads Kenya • Safaricom Till: 38993770 (GEOFFREY MUEMA)</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h3>Sign In</h3>
+            <input type="email" id="login-email" placeholder="Email" value="demo@lumina.com">
+            <input type="password" id="login-password" placeholder="Password" value="demo123">
+            <button onclick="handleLogin()" class="btn btn-primary full">Sign In</button>
+            <p class="modal-link" onclick="switchModals('login','signup')">Don't have an account? Sign up</p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <h3>Join LuminaReads - It's Free</h3>
+            <input type="text" id="signup-name" placeholder="Your Name" value="Alex Rivera">
+            <input type="email" id="signup-email" placeholder="Email" value="you@email.com">
+            <input type="password" id="signup-password" placeholder="Create Password" value="demo123">
+            <button onclick="handleSignup()" class="btn btn-primary full">Create Free Account</button>
+            <p class="modal-link" onclick="switchModals('signup','login')">Already have an account? Sign in</p>
+        </div>
+    </div>
+
+    <!-- Book Detail Modal -->
+    <div id="book-modal" class="modal">
+        <div class="modal-content book-detail" id="book-detail-content"></div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <h3>Your Cart <span id="cart-total-items"></span></h3>
+            <div id="cart-items-list"></div>
+            <div class="cart-total">Total: <strong id="cart-total-amount">KSh 0</strong></div>
+            <button onclick="proceedToPayment()" class="btn btn-primary full">Pay via Safaricom Till</button>
+            <button onclick="hideModal('cart-modal')" class="btn btn-outline full">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
